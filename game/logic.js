@@ -84,7 +84,7 @@
     const act = sim.ch.filter(c => !c.done);
     for (let i = 0; i < act.length; i++) for (let j = i + 1; j < act.length; j++) {
       const a = act[i], b = act[j];
-      if (Math.hypot(a.x - b.x, a.y - b.y) < 2 * L.R - 2) {
+      if (Math.hypot(a.x - b.x, a.y - b.y) < 2 * L.R + 2) {
         sim.over = { type: 'crash', who: [a.id, b.id], x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, t: sim.t };
         return;
       }
@@ -94,8 +94,8 @@
       if (h.k === 'car') {
         const cx = Math.max(h.x - h.w / 2, Math.min(c.x, h.x + h.w / 2));
         const cy = Math.max(h.y - h.h / 2, Math.min(c.y, h.y + h.h / 2));
-        hit = Math.hypot(c.x - cx, c.y - cy) < L.R - 3;
-      } else hit = Math.hypot(c.x - h.x, c.y - h.y) < L.R + h.r - 3;
+        hit = Math.hypot(c.x - cx, c.y - cy) < L.R;
+      } else hit = Math.hypot(c.x - h.x, c.y - h.y) < L.R + h.r;
       if (hit) { sim.over = { type: h.k, who: [c.id], x: c.x, y: c.y, t: sim.t }; return; }
     }
     if (sim.ch.every(c => c.done)) sim.over = { type: 'win', t: sim.t };
@@ -183,7 +183,7 @@
     const ids = lv.chars.map(c => c.id), base = {};
     for (const c of lv.chars) { base[c.id] = L.astar(lv, c.id, c.x, c.y); if (!base[c.id]) return { error: 'no route for ' + c.id }; }
     const naive = L.simulate(lv, base);
-    const cand = opts.cand || [0, 40, 80, 120, 160, 200, 240, 280, 320, 360, 400, 440, 480];
+    const cand = opts.cand || [0, 40, 80, 120, 160, 200, 240, 280, 320, 360, 400, 440, 480, 540, 600, 680, 760];
     const combos = [];
     const rec = (i, acc) => { if (i === ids.length) { combos.push(acc.slice()); return; } for (const d of cand) { acc.push(d); rec(i + 1, acc); acc.pop(); } };
     rec(0, []);

@@ -36,18 +36,20 @@ const URL = process.env.URL || 'http://127.0.0.1:8799/index.html';
   for (let i = 0; i < n; i++) {
     await p.evaluate(i => window.__game.load(i), i);
     await p.waitForTimeout(300);
-    if (i === 2 || i === 10) await p.screenshot({ path: EV + `l${i + 1}-start.png` });
+    if (i === 2 || i === 14) await p.screenshot({ path: EV + `l${i + 1}-start.png` });
     await p.evaluate(i => window.__game.setPaths(SOLUTIONS[i]), i);
     let r = null;
-    for (let k = 0; k < 60 && !r; k++) { await p.waitForTimeout(250); const s = await p.evaluate(() => window.__game.state); if (s.phase === 'result') r = s.result.type; if (i === 10 && k === 8) await p.screenshot({ path: EV + 'l11-run.png' }); }
+    for (let k = 0; k < 60 && !r; k++) { await p.waitForTimeout(250); const s = await p.evaluate(() => window.__game.state); if (s.phase === 'result') r = s.result.type; if (i === 13 && k === 10) await p.screenshot({ path: EV + 'l14-run.png' }); }
     rows.push(`#${i + 1}: ${r}`);
     if (i === 7) await p.screenshot({ path: EV + 'l8-win.png' });
   }
   console.log(rows.join('  '));
+  await p.evaluate(() => { const g = window.__game; }); await p.evaluate(() => localStorage.getItem('drawhome.v1'));
+  await p.keyboard.press('Escape'); await p.waitForTimeout(400); await p.screenshot({ path: EV + 'select-all.png' });
   // crash demo on level 3 with straight lines
-  await p.evaluate(() => window.__game.load(2)); await p.waitForTimeout(200);
-  await p.evaluate(() => window.__game.setPaths({ a: [[90, 200], [330, 650]], b: [[330, 200], [90, 650]] }));
-  for (let k = 0; k < 40; k++) { await p.waitForTimeout(200); const s = await p.evaluate(() => window.__game.state); if (s.phase === 'result') { console.log('L3 straight lines ->', s.result.type); break; } }
+  await p.evaluate(() => window.__game.load(1)); await p.waitForTimeout(200);
+  await p.evaluate(() => window.__game.setPaths({ a: [[70, 200], [210, 418], [350, 650]], b: [[350, 200], [210, 418], [70, 650]] }));
+  for (let k = 0; k < 40; k++) { await p.waitForTimeout(200); const s = await p.evaluate(() => window.__game.state); if (s.phase === 'result') { console.log('L2 straight lines ->', s.result.type); break; } }
   await p.waitForTimeout(900);
   await p.screenshot({ path: EV + 'l3-crash.png' });
   // hint

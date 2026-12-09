@@ -74,7 +74,7 @@
        { id: 'next', x: 210, y: 470, w: 148, h: 56, label: lvI < LEVELS.length - 1 ? 'Màn tiếp ▶' : 'Hoàn thành', kind: 'go', fs: 18 }]
     : [{ id: 'redraw', x: 62, y: 470, w: 140, h: 56, label: 'Vẽ lại', kind: 'plain', fs: 18 },
        { id: 'retry', x: 218, y: 470, w: 140, h: 56, label: 'Thử lại', kind: 'go', fs: 18 }];
-  const selTiles = () => LEVELS.map((_, i) => ({ id: 'lv' + i, i, x: 40 + (i % 3) * 120, y: 200 + Math.floor(i / 3) * 118, w: 100, h: 100 }));
+  const selTiles = () => LEVELS.map((_, i) => ({ id: 'lv' + i, i, x: 45 + (i % 3) * 120, y: 182 + Math.floor(i / 3) * 112, w: 92, h: 92 }));
   const titleBtns = () => [
     { id: 'play', x: 95, y: 520, w: 230, h: 70, label: 'CHƠI NGAY', kind: 'go', fs: 26, r: 22 },
     { id: 'mute', x: W - 66, y: 20, w: 48, h: 46, label: muted ? '🔇' : '🔊', kind: 'plain', fs: 18 },
@@ -379,11 +379,11 @@
     ctx.strokeStyle = '#3a3340'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, TOP); ctx.lineTo(W, TOP); ctx.stroke();
     G.button(ctx, { x: 10, y: 18, w: 50, h: 48 }, '◀', 'plain', press && press.id === 'home');
     ctx.fillStyle = '#3a3340'; ctx.font = `800 24px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('Chọn màn', W / 2, 52);
-    ctx.fillStyle = '#8a7f6c'; ctx.font = `400 15px ${FONT}`; ctx.fillText('Qua màn để mở khoá màn tiếp theo', W / 2, 160);
+    ctx.fillStyle = '#8a7f6c'; ctx.font = `400 15px ${FONT}`; ctx.fillText('Qua màn để mở khoá màn tiếp theo', W / 2, 140);
     for (const b of selTiles()) {
       const un = unlocked(b.i), st = save.stars[b.i] || 0;
       const pr = press && press.id === b.id;
-      ctx.save(); if (pr) { ctx.translate(b.x + 50, b.y + 50); ctx.scale(0.94, 0.94); ctx.translate(-b.x - 50, -b.y - 50); }
+      ctx.save(); if (pr) { ctx.translate(b.x + b.w / 2, b.y + b.h / 2); ctx.scale(0.94, 0.94); ctx.translate(-b.x - b.w / 2, -b.y - b.h / 2); }
       ctx.fillStyle = 'rgba(60,40,20,.2)'; G.rr(ctx, b.x, b.y + 5, b.w, b.h, 22); ctx.fill();
       const g = ctx.createLinearGradient(0, b.y, 0, b.y + b.h);
       if (un) { g.addColorStop(0, st ? '#fff3c4' : '#ffffff'); g.addColorStop(1, st ? '#ffd86b' : '#eee6d6'); } else { g.addColorStop(0, '#d8d2c6'); g.addColorStop(1, '#bdb6a8'); }
@@ -391,11 +391,12 @@
       ctx.strokeStyle = '#3a3340'; ctx.lineWidth = 2.5; ctx.stroke();
       ctx.textAlign = 'center';
       if (un) {
-        ctx.fillStyle = '#3a3340'; ctx.font = `800 36px ${FONT}`; ctx.fillText(b.i + 1, b.x + 50, b.y + 56);
-        for (let s = 0; s < 3; s++) G.star(ctx, b.x + 28 + s * 22, b.y + 80, 8, s < st ? '#ffb020' : 'rgba(60,40,20,.18)');
+        ctx.fillStyle = '#3a3340'; ctx.font = `800 34px ${FONT}`; ctx.fillText(b.i + 1, b.x + b.w / 2, b.y + 52);
+        for (let s = 0; s < 3; s++) G.star(ctx, b.x + b.w / 2 - 22 + s * 22, b.y + 74, 8, s < st ? '#ffb020' : 'rgba(60,40,20,.18)');
       } else {
-        ctx.fillStyle = '#7d7568'; G.rr(ctx, b.x + 36, b.y + 46, 28, 22, 5); ctx.fill();
-        ctx.strokeStyle = '#7d7568'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(b.x + 50, b.y + 46, 9, Math.PI, 0); ctx.stroke();
+        const mx = b.x + b.w / 2;
+        ctx.fillStyle = '#7d7568'; G.rr(ctx, mx - 14, b.y + 42, 28, 22, 5); ctx.fill();
+        ctx.strokeStyle = '#7d7568'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(mx, b.y + 42, 9, Math.PI, 0); ctx.stroke();
       }
       ctx.restore();
     }
