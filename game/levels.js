@@ -1,0 +1,56 @@
+// Draw Home — levels. World is 420 x 760 (portrait). Characters stand at (x,y); homes are centred at (x,y).
+// kinds: boy, girl, grandpa, granny, kid. walls: hedge | pond (block paths). roads: visual only; lanes: cars.
+(function (root) {
+  const C = { boy: '#3b7ddd', girl: '#e8579a', grandpa: '#e0892c', granny: '#8a5cd6', kid: '#2fa86a' };
+  const ch = (id, kind, x, y) => ({ id, kind, color: C[kind], x, y });
+  const ho = (id, x, y) => ({ id, x, y });
+  const LEVELS = [
+    { name: 'Về nhà thôi', tip: 'Kéo từ bạn nhỏ về ngôi nhà cùng màu',
+      chars: [ch('a', 'boy', 210, 210)], homes: [ho('a', 210, 640)], walls: [] },
+    { name: 'Hai lối riêng', tip: 'Vẽ đường cho từng người, rồi bấm ĐI!',
+      chars: [ch('a', 'boy', 100, 200), ch('b', 'girl', 320, 200)],
+      homes: [ho('a', 320, 650), ho('b', 100, 650)],
+      walls: [{ type: 'pond', x: 160, y: 300, w: 100, h: 230 }] },
+    { name: 'Ngã tư', tip: 'Hai đường cắt nhau? Vẽ vòng tròn để một người đi chậm lại',
+      chars: [ch('a', 'boy', 90, 200), ch('b', 'girl', 330, 200)],
+      homes: [ho('a', 330, 650), ho('b', 90, 650)], walls: [] },
+    { name: 'Lối hẹp', tip: 'Lối giữa chỉ vừa một người',
+      chars: [ch('a', 'boy', 60, 200), ch('b', 'girl', 360, 200)],
+      homes: [ho('a', 360, 650), ho('b', 60, 650)],
+      walls: [{ type: 'hedge', x: 150, y: 84, w: 120, h: 278 }, { type: 'hedge', x: 150, y: 398, w: 120, h: 362 }] },
+    { name: 'Qua đường', tip: 'Canh xe chạy qua rồi hãy băng sang',
+      chars: [ch('a', 'boy', 110, 200), ch('b', 'girl', 310, 200)],
+      homes: [ho('a', 310, 655), ho('b', 110, 655)], walls: [],
+      roads: [{ y: 385, h: 70 }], lanes: [{ y: 420, dir: 1, speed: 150, n: 2, sp: 290, color: 0 }] },
+    { name: 'Ba ngả', tip: 'Ba người, ba ngôi nhà',
+      chars: [ch('a', 'boy', 70, 190), ch('b', 'girl', 350, 190), ch('c', 'grandpa', 210, 190)],
+      homes: [ho('a', 350, 650), ho('b', 70, 650), ho('c', 210, 650)], walls: [] },
+    { name: 'Chú chó gác cổng', tip: 'Đừng để chú chó chạm vào ai',
+      chars: [ch('a', 'boy', 110, 190), ch('b', 'girl', 310, 190)],
+      homes: [ho('a', 310, 650), ho('b', 110, 650)], walls: [],
+      dogs: [{ ax: 50, ay: 420, bx: 370, by: 420, speed: 85 }] },
+    { name: 'Hồ sen', tip: 'Đi vòng hồ, nhưng đừng đụng nhau',
+      chars: [ch('a', 'boy', 100, 190), ch('b', 'girl', 320, 190), ch('c', 'kid', 210, 600)],
+      homes: [ho('a', 320, 655), ho('b', 100, 655), ho('c', 210, 175)],
+      walls: [{ type: 'pond', x: 100, y: 300, w: 220, h: 170 }] },
+    { name: 'Cổng làng', tip: 'Ba người, một cổng nhỏ',
+      chars: [ch('a', 'boy', 70, 200), ch('b', 'girl', 350, 200), ch('c', 'granny', 210, 610)],
+      homes: [ho('a', 350, 655), ho('b', 70, 655), ho('c', 210, 175)],
+      walls: [{ type: 'hedge', x: 0, y: 385, w: 188, h: 40 }, { type: 'hedge', x: 232, y: 385, w: 188, h: 40 }] },
+    { name: 'Đổi chỗ', tip: 'Bốn người đều phải sang phía bên kia',
+      chars: [ch('a', 'boy', 60, 190), ch('b', 'girl', 160, 190), ch('c', 'grandpa', 260, 190), ch('d', 'kid', 360, 190)],
+      homes: [ho('a', 360, 655), ho('b', 260, 655), ho('c', 160, 655), ho('d', 60, 655)],
+      walls: [{ type: 'pond', x: 150, y: 370, w: 120, h: 90 }] },
+    { name: 'Phố đông', tip: 'Hai làn xe ngược chiều',
+      chars: [ch('a', 'boy', 80, 190), ch('b', 'girl', 210, 190), ch('c', 'granny', 340, 190)],
+      homes: [ho('a', 340, 660), ho('b', 80, 660), ho('c', 210, 660)], walls: [],
+      roads: [{ y: 340, h: 130 }],
+      lanes: [{ y: 375, dir: 1, speed: 140, n: 2, sp: 290, color: 1 }, { y: 435, dir: -1, speed: 110, n: 2, sp: 300, off: 120, color: 3 }] },
+    { name: 'Về đến nhà', tip: 'Màn cuối: cổng hẹp và chú chó',
+      chars: [ch('a', 'boy', 70, 190), ch('b', 'girl', 210, 190), ch('c', 'grandpa', 350, 190)],
+      homes: [ho('a', 350, 660), ho('b', 70, 660), ho('c', 210, 660)],
+      walls: [{ type: 'hedge', x: 0, y: 320, w: 188, h: 40 }, { type: 'hedge', x: 232, y: 320, w: 188, h: 40 }],
+      dogs: [{ ax: 50, ay: 500, bx: 370, by: 500, speed: 90 }] },
+  ];
+  if (typeof module !== 'undefined' && module.exports) module.exports = LEVELS; else root.LEVELS = LEVELS;
+})(typeof window !== 'undefined' ? window : this);
